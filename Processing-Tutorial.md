@@ -1,0 +1,210 @@
+#summary Tutorial on how to use the MPE library with the Processing IDE.
+
+Before you try this tutorial, you probably want to read HowThisWorks.
+
+<h2> Step 1.  Run the server.</h2>
+
+Download and extract the MPE server application (***download link to come***)
+
+Run the server via the command line.  
+
+```java
+
+java -jar mpeServer.jar -debug1 -framerate30 -screens2
+
+```
+
+[[http://www.shiffman.net/p5/mpefiles/server.jpg]]
+
+The server can be configured by changing the command line arguments.  
+
+<h2> Step 2.  Download and install the MPE library</h2>
+
+Grab the library from the (***download link to come***)
+
+<h2>Step 3.  Convert a single-screen applet to a multi-screen one!</h2>
+
+Let's say you have a [[simple ball bouncing applet|http://www.shiffman.net/p5/mpefiles/ballbouncer/]] that runs at 320x240.  We now want to make it run at 640x240 across two windows.  (For testing, it's easiest to run two windows on one machine.)
+
+First, import the library:
+
+```java
+
+
+import mpe.client.*;
+```
+
+Then create a client object:
+
+```java
+
+// A client object
+TCPClient client;
+
+```
+
+In setup(), initialize the Client object.  Here, a settings INI file is required.  This file tells the client what its local dimensions are, as well as its location within the master dimensions.  # indicates a comment and end all lines with a semi-colon (and no spaces!) Here is an example:
+
+```java
+
+# Client ID (0,1,2,etc.)
+id=0;
+# Server address (localhost for testing)
+server=localhost;
+# Server port
+port=9002;
+# What are the client window dimensions?
+localScreenSize=200,400;
+# Where is the client located in the master dimensions?
+localLocation=0,0;
+# What are the master dimensions?
+masterDimensions=400,400;
+# Turn to 0 to turn off all the console printing
+debug=1;
+
+```
+
+Once you've created the INI file, you can make the client object in setup():
+
+```java
+
+  // make a new Client using an INI file
+  // sketchPath() is used so that the INI file is local to the sketch
+  client = new TCPClient(sketchPath("mpe.ini"), this);
+  
+```
+
+Once you've made the Client object, you should ask it for the size of your sketch.
+
+```java
+
+  // the size is determined by the client's local width and height
+  size(client.getLWidth(), client.getLHeight());
+  
+```
+
+Finally, in setup(), you must make sure to tell the client to start().  It's generally best to do this as the last thing in setup. 
+
+```java
+// Important, must start the client!
+client.start();
+```
+
+Processing's draw() loop is replaced by the frameEvent() callback.  This function is triggered by the Client object whenever the server alerts the client that a new frame should be rendered.  You must implement this function for the framework to function properly.
+
+```java
+
+//--------------------------------------
+// Triggered by the client whenever a new frame should be rendered.
+// All synchronized drawing should be done here when in auto mode.
+ void frameEvent(TCPClient c) {
+  background(255);
+
+  // move and draw all the balls
+  for (int i = 0; i < balls.size(); i++) {
+    Ball ball = (Ball)balls.get(i);
+    ball.calc();
+    ball.draw();
+  }
+}
+
+```
+
+Draw you can keep empty.
+
+```java
+
+//--------------------------------------
+// Keep the motor running... draw() needs to be added in auto mode, even if
+// it is empty to keep things rolling.
+ void draw() {
+}
+
+```
+
+Note that if you are using the variables width or height in your sketch, you may need to change these to client.getMWidth();
+
+```java
+
+if (x < 0 || x > client.getMWidth()) xdir *= -1;  // Note the use of the master width!
+
+```
+
+In addition, if you are using any random numbers or Perlin noise, you must make sure to seed them with a constant so that all client screens will pick the same sequence of randoms.
+
+```java
+
+randomSeed(1); // Seed random so all clients pick same sequence
+noiseSeed(1);
+
+```
+
+<h2>Broadcasting Messages</h2>
+
+You can also broadcast a message from one client to all clients.  For example, if you want a mouse connected to one client to act as a mouse for the entire system, you will need to broadcast a message when the mouse is clicked.
+
+```java
+
+//--------------------------------------
+// Adds a Ball to the stage at the position of the mouse click.
+ void mousePressed() {
+  // never include a ":" when broadcasting your message
+  int x = mouseX + client.getXoffset();
+  int y = mouseY + client.getYoffset();
+  client.broadcast(x + "," + y);
+}
+
+```
+
+Note the use of getXoffset() and getYoffset() to account for the mouse&#8217;s position within the master dimensions.
+
+The message is then received during a frameEvent().  Note that the message comes in as an array of Strings (the server accumulates these messages into an array.)
+
+```java
+
+  // read any incoming messages
+  if (c.messageAvailable()) {
+    String[] msg = c.getDataMessage();
+    String[] xy = msg[0].split(",");
+    float x = Integer.parseInt(xy[0]);
+    float y = Integer.parseInt(xy[1]);
+    balls.add(new Ball(x, y));
+  }
+  
+```
+
+<h2> Step 4. Ok, how the heck do I run this thing?</h2>
+
+Going back to the bouncing ball example, we want to have two windows 320x240 each, together making a bigger window 640x240.  The server should have masterDimensions=640x240 and each client will have local dimensions of 320x240.
+
+You should now go ahead and export your sketch to application, and make a copy of that application.   You should then have two applications and two INI files.  These would ultimately live on separate computers, but for now you can place them in separate folders.  Note the application is identical, only the INI file is different!
+
+One INI file would look like this:
+
+```java
+
+id=0;
+localLocation=0,0;
+server=localhost;
+port=9002;
+localScreenSize=320,240;
+masterDimensions=640,240;
+
+```
+
+And the other like this:
+
+```java
+
+id=1;
+localLocation=320,0;
+server=localhost;
+port=9002;
+localScreenSize=320,240;
+masterDimensions=640,240;
+
+```
+
+[[http://www.shiffman.net/p5/mpefiles/clients.jpg]]
+
+You can download the example sketch from the downloads (***download link to come***)
