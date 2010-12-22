@@ -1,4 +1,4 @@
-#summary Tutorial on how to use the MPE library with the Processing IDE.
+<h2>Tutorial on how to use the MPE library with the Processing IDE.</h2>
 
 Before you try this tutorial, you probably want to read HowThisWorks.
 
