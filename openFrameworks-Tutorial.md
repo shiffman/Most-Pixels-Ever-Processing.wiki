@@ -28,7 +28,7 @@ java -jar mpeServer.jar -debug1 -framerate30 -screens2
 
 The server can be configured by changing the command line arguments.  
 
-<h2>3. Add client and frameEvent() function to your .h file ==
+<h2>3. Add client and frameEvent() function to your .h file</h2>
 
 You'll need to have an instance of an mpeClientTCP as well as a frameEvent() function in your .h file.
 
@@ -41,7 +41,7 @@ You'll need to have an instance of an mpeClientTCP as well as a frameEvent() fun
         mpeClientTCP  client; 
 ```
 
-<h2>4. MPEClient calls in setup() ==
+<h2>4. MPEClient calls in setup()</h2>
 
 In oF's setup function, we tell the client to load an xml file containing its network settings (see below for an example file). Most importantly, this file sets the client ID and the IP address and port of the MPE server.
 
