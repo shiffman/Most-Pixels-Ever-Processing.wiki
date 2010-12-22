@@ -34,7 +34,7 @@ This is trickier than it would be with non-MPE projects because all our files ne
 
 You can also grab the ID number dynamically without using the INI file, something like:
 
-```Java
+```java
   Enumeration<NetworkInterface> en = NetworkInterface.getNetworkInterfaces();
   NetworkInterface intf = en.nextElement();
   Enumeration<InetAddress> enumIpAddr = intf.getInetAddresses();
