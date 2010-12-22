@@ -218,4 +218,4 @@ client = new TCPClient(sketchPath("mpe"+ID+".ini"),this);
 
 Execute the application once, then switch ID = 0 to ID = 1 and execute again!
 
-The full example is available [[http://code.google.com/p/mostpixelsever/source/checkout|with the source]].
+The full example is available with the source.
