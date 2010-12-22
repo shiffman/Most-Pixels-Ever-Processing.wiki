@@ -1,6 +1,6 @@
 <h2>Tutorial on how to use the MPE library with the Processing IDE.</h2>
 
-Before you try this tutorial, you probably want to read HowThisWorks.
+Before you try this tutorial, you probably want to read [[How-This-Works]].
 
 <h2> Step 1.  Run the server.</h2>
 
