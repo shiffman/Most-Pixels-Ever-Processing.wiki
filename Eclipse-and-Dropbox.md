@@ -42,6 +42,7 @@ You can also grab the ID number dynamically without using the INI file, somethin
   String sid = ip.substring(ip.length()-1,ip.length());
   id = Integer.parseInt(sid);
   System.out.println("Found the ID: "+ id);
+
 ```
 
 And that's it! You should be able to run the server and all the clients and everything should work properly. You can also now modify the code on either machine and the other ones will update themselves automagically.
