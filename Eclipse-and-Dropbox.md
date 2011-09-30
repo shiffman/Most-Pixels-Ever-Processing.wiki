@@ -32,18 +32,12 @@ This is trickier than it would be with non-MPE projects because all our files ne
  1. In Eclipse, find the line where you create your TCPClient/UDPClient and change the path to the .INI file you just created. This path should be relative as it has to be the same on all machines, so it will probably look something like _../../../eclipse-workspace/mpe-shared/mpeConfig.ini_.
  1. Save that file. If everything is linked properly, the files on the other machines should update automatically!
 
-You can also grab the ID number dynamically without using the INI file, something like:
+You can also grab the ID number dynamically without using the INI file (by basing it off of an IP address), something like:
 
 ```java
-
-  Enumeration<NetworkInterface> en = NetworkInterface.getNetworkInterfaces();
-  NetworkInterface intf = en.nextElement();
-  Enumeration<InetAddress> enumIpAddr = intf.getInetAddresses();
-  String ip = enumIpAddr.nextElement().toString();
-  String sid = ip.substring(ip.length()-1,ip.length());
-  id = Integer.parseInt(sid);
-  System.out.println("Found the ID: "+ id);
-
+InetAddress local = InetAddress.getLocalHost();
+String ip = local.getHostAddress();
+// Now parse the IP
 ```
 
 And that's it! You should be able to run the server and all the clients and everything should work properly. You can also now modify the code on either machine and the other ones will update themselves automagically.
