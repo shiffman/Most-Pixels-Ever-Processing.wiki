@@ -23,11 +23,11 @@ The server can be configured by changing the command line arguments.
 
 Again, you have two options.  (1) You can grab the source as an Eclipse project and include it in the build path of your project.
 
-[[http://www.mostpixelsever.com/images/mpe_buildpath1.jpg]]
+[[http://www.shiffman.net/p5/mpefiles/images/mpe_buildpath1.jpg]]
 
 Or (2) you can download the library jar **(download link to come!)** and include mpe.jar in your build path.
 
-[[http://www.mostpixelsever.com/images/mpe_buildpath2.jpg]]
+[[http://www.shiffman.net/p5/mpefiles/mpe_buildpath2.jpg]]
 
 <h2>Step 3.  Convert a single-screen application to a multi-screen one!</h2>
 
@@ -176,7 +176,7 @@ Going back to the bouncing ball example, we want to have two windows 320x240 eac
 
 The nice thing about Eclipse is that you can run the same application multiple times fairly easily.   You can create two ini files: mpe0.ini and mpe1.ini.  The whole project would then look something like:
 
-[[http://www.mostpixelsever.com/images/eclipse_project.jpg]]
+[[http://www.shiffman.net/p5/mpefiles/images/eclipse_project.jpg]]
 
 One INI file (mpe0.ini) would look like this:
 
