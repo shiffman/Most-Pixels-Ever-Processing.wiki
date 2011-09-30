@@ -1,6 +1,6 @@
 Tutorial on how to use the MPE library with the Eclipse IDE.
 
-If you’ve never used Eclipse before, you can read this [[http://processing.org/learning/eclipse/ Processing in Eclipse tutorial]] which covers how to create a Processing sketch in Eclipse. Also, a version control system (such as GIT, subversion, or even Dropbox) is useful when developing the same application across multiple machines. It will allow you easily update the code on several computers, after making changes on just one.
+If you’ve never used Eclipse before, you can read this [Processing in Eclipse tutorial](http://processing.org/learning/eclipse/) tutorial which covers how to create a Processing sketch in Eclipse. Also, a version control system (such as GIT, subversion, or even Dropbox) is useful when developing the same application across multiple machines. It will allow you easily update the code on several computers, after making changes on just one.
 
 Also, before you try this tutorial, you probably want to read HowThisWorks, as well as ProcessingTutorial.  To develop a project using MPE, it's recommended that you start by running the server and your client application locally.   
 
