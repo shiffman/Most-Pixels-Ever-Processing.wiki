@@ -27,7 +27,7 @@ Again, you have two options.  (1) You can grab the source as an Eclipse project 
 
 Or (2) you can download the library jar **(download link to come!)** and include mpe.jar in your build path.
 
-[[http://www.shiffman.net/p5/mpefiles/mpe_buildpath2.jpg]]
+[[http://www.shiffman.net/p5/mpefiles/images/mpe_buildpath2.jpg]]
 
 <h2>Step 3.  Convert a single-screen application to a multi-screen one!</h2>
 
