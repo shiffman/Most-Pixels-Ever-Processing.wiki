@@ -1,5 +1,3 @@
-# To do 
-
 * break out into three repos (Processing, OF, Cinder)
 * server
     * should there be only one?
