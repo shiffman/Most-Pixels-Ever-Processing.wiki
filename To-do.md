@@ -5,6 +5,8 @@
     * gui or non-gui?
 * allow any order of start-up (https://github.com/shiffman/Most-Pixels-Ever/issues/12)
 * allow clients to disconnect / reconnect (https://github.com/shiffman/Most-Pixels-Ever/issues/11)
+* better documentation
+* incorporate / improve auto-launching system (separate repo?)
 
 
 Other issues?
