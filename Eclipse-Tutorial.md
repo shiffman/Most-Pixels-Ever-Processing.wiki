@@ -52,7 +52,7 @@ TCPClient client;
 
 ```
 
-In setup(), initialize the Client object.  Here, a settings XML file is required.  This file tells the client what its local dimensions are, as well as its location within the master dimensions.  # indicates a comment and end all lines with a semi-colon (and no spaces!) Here is an example:
+In setup(), initialize the Client object.  Here, a settings XML file is required.  This file tells the client what its local dimensions are, as well as its location within the master dimensions.  <!-- xxx --> indicates a comment and end all lines with a semi-colon (and no spaces!) Here is an example:
 
 ```xml
 <settings>
