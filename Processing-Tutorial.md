@@ -264,6 +264,7 @@ And the other like this:
 		<width>320</width>
 		<height>240</height>
 	</local_dimensions>
+
 	<local_location>
 		<x>320</x>
 		<y>0</y>
