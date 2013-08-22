@@ -6,7 +6,7 @@ One of the main annoyances with MPE development on multiple systems is keeping t
 
 This tutorial will show an alternative, using Dropbox to keep the code in sync automatically on all machines. This can be used in conjunction with a source control system, which can now be used appropriately.
 
-This is trickier than it would be with non-MPE projects because all our files need to be the same except for the .ini file (which sets each client's ID and position).
+This is trickier than it would be with non-MPE projects because all our files need to be the same except for the .xml file (which sets each client's ID and position).
 
 <h2>Installing and Setting up Dropbox</h2>
 
