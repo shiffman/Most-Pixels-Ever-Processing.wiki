@@ -6,11 +6,11 @@ Before you try this tutorial, you probably want to read [[How-This-Works]].
 
 Download and extract the MPE server application (***download link to come***)
 
-Run the server via the command line.  
+Run the server via the command line.   
 
 ```java
 
-java -jar mpeServer.jar -debug1 -framerate30 -screens2
+java -jar mpeServer.jar -verbose -framerate30 -screens2
 
 ```
 
@@ -43,34 +43,49 @@ TCPClient client;
 
 ```
 
-In setup(), initialize the Client object.  Here, a settings INI file is required.  This file tells the client what its local dimensions are, as well as its location within the master dimensions.  # indicates a comment and end all lines with a semi-colon (and no spaces!) Here is an example:
+In setup(), initialize the Client object.  Here, a settings XML file is required.  This file tells the client what its local dimensions are, as well as its location within the master dimensions.  # indicates a comment and end all lines with a semi-colon (and no spaces!) Here is an example:
 
-```java
-
-# Client ID (0,1,2,etc.)
-id=0;
-# Server address (localhost for testing)
-server=localhost;
-# Server port
-port=9002;
-# What are the client window dimensions?
-localScreenSize=200,400;
-# Where is the client located in the master dimensions?
-localLocation=0,0;
-# What are the master dimensions?
-masterDimensions=400,400;
-# Turn to 0 to turn off all the console printing
-debug=1;
+```xml
+<settings>
+        <!--ID of client-->
+	<id>0</id>
+	<name>renderer0</name>  <!-- optional -->
+        <!--Server address, localhost for testing-->
+	<server>
+		<ip>localhost</ip>
+		<port>9002</port> 
+	</server>
+        <!--Dimensions of this screen-->
+	<local_dimensions>
+		<width>200</width>
+		<height>400</height>
+	</local_dimensions>
+        <!--Location of this screen (to-left corner)-->
+	<local_location>
+		<x>0</x>
+		<y>0</y>
+	</local_location>
+        <!--Dimensions of entire screen-->
+	<master_dimensions>
+		<width>400</width>
+		<height>400</height>
+	</master_dimensions>
+        <!--Set to true to automatically line up screens next to each other-->
+	<offset_window>true</offset_window>
+        <!--Set to true to see console printing.-->
+	<verbose>false</verbose>
+        <!--Set to true to run multiple screens without server.-->
+	<simulation fps="30">false</simulation>
+</settings>
 
 ```
 
-Once you've created the INI file, you can make the client object in setup():
+Once you've created the XML file, you can make the client object in setup():
 
 ```java
 
-  // make a new Client using an INI file
-  // sketchPath() is used so that the INI file is local to the sketch
-  client = new TCPClient(sketchPath("mpe.ini"), this);
+  // make a new Client using an XML file
+  client = new TCPClient(this, "mpe.xml");
   
 ```
 
@@ -83,7 +98,15 @@ Once you've made the Client object, you should ask it for the size of your sketc
   
 ```
 
-Finally, in setup(), you must make sure to tell the client to start().  It's generally best to do this as the last thing in setup. 
+Define a resetEvent() and call it from inside setup(). Every time a new client connects to the server, all rendering clients will reset.
+
+```java
+public void resetEvent(Client c) {
+   // Put everything you would normally initialize in setup() here.
+   // Call resentEvent(client) from inside setup();
+}
+```
+In setup(), you must make sure to tell the client to start().  It's generally best to do this as the last thing in setup. 
 
 ```java
 // Important, must start the client!
@@ -173,35 +196,81 @@ The message is then received during a frameEvent().  Note that the message comes
   
 ```
 
+Optionally, you can define a separate dataEvent() to receive messages from the server there instead of inside frameEvent().
+
+```java
+public void dataEvent() {
+    String[] msg = c.getDataMessage();
+    String[] xy = msg[0].split(",");
+    float x = Integer.parseInt(xy[0]);
+    float y = Integer.parseInt(xy[1]);
+    balls.add(new Ball(x, y));
+}
+```
+
 <h2> Step 4. Ok, how the heck do I run this thing?</h2>
 
 Going back to the bouncing ball example, we want to have two windows 320x240 each, together making a bigger window 640x240.  The server should have masterDimensions=640x240 and each client will have local dimensions of 320x240.
 
-You should now go ahead and export your sketch to application, and make a copy of that application.   You should then have two applications and two INI files.  These would ultimately live on separate computers, but for now you can place them in separate folders.  Note the application is identical, only the INI file is different!
+You should now go ahead and export your sketch to application, and make a copy of that application.   You should then have two applications and two XML files.  These would ultimately live on separate computers, but for now you can place them in separate folders.  Note the application is identical, only the XML file is different!
 
-One INI file would look like this:
+One XML file would look like this:
 
-```java
+```xml
 
-id=0;
-localLocation=0,0;
-server=localhost;
-port=9002;
-localScreenSize=320,240;
-masterDimensions=640,240;
+<settings>
+	<id>0</id>
+	<name>renderer0</name>  <!-- optional -->
+	<server>
+		<ip>localhost</ip>
+		<port>9002</port> 
+	</server>
+	<local_dimensions>
+		<width>320</width>
+		<height>240</height>
+	</local_dimensions>
+	<local_location>
+		<x>0</x>
+		<y>0</y>
+	</local_location>
+	<master_dimensions>
+		<width>640</width>
+		<height>240</height>
+	</master_dimensions>
+	<offset_window>true</offset_window>
+	<verbose>false</verbose>
+	<simulation fps="30">false</simulation>
+</settings>
 
 ```
 
 And the other like this:
 
-```java
+```xml
 
-id=1;
-localLocation=320,0;
-server=localhost;
-port=9002;
-localScreenSize=320,240;
-masterDimensions=640,240;
+<settings>
+	<id>1</id>
+	<name>renderer1</name>  <!-- optional -->
+	<server>
+		<ip>localhost</ip>
+		<port>9002</port> 
+	</server>
+	<local_dimensions>
+		<width>320</width>
+		<height>240</height>
+	</local_dimensions>
+	<local_location>
+		<x>320</x>
+		<y>0</y>
+	</local_location>
+	<master_dimensions>
+		<width>640</width>
+		<height>240</height>
+	</master_dimensions>
+	<offset_window>true</offset_window>
+	<verbose>false</verbose>
+	<simulation fps="30">false</simulation>
+</settings>
 
 ```
 
