@@ -204,35 +204,81 @@ The message is then received during a frameEvent().  Note that the message comes
   
 ```
 
-<h2>Step 4. Ok, how the heck do I run this thing?</h2>
+Optionally, you can define a separate dataEvent() to receive messages from the server there instead of inside frameEvent().
+
+```java
+public void dataEvent() {
+    String[] msg = c.getDataMessage();
+    String[] xy = msg[0].split(",");
+    float x = Integer.parseInt(xy[0]);
+    float y = Integer.parseInt(xy[1]);
+    balls.add(new Ball(x, y));
+}
+```
+
+<h2> Step 4. Ok, how the heck do I run this thing?</h2>
 
 Going back to the bouncing ball example, we want to have two windows 320x240 each, together making a bigger window 640x240.  The server should have masterDimensions=640x240 and each client will have local dimensions of 320x240.
 
-The nice thing about Eclipse is that you can run the same application multiple times fairly easily.   You can create two ini files: mpe0.ini and mpe1.ini.  The whole project would then look something like:
+You should now go ahead and export your sketch to application, and make a copy of that application.   You should then have two applications and two XML files.  These would ultimately live on separate computers, but for now you can place them in separate folders.  Note the application is identical, only the XML file is different!
 
-[[http://www.shiffman.net/p5/mpefiles/images/eclipse_project.jpg]]
+One XML file would look like this:
 
-One INI file (mpe0.ini) would look like this:
+```xml
 
-```java
-id=0;
-localLocation=0,0;
-server=localhost;
-port=9002;
-localScreenSize=320,240;
-masterDimensions=640,240;
+<settings>
+	<id>0</id>
+	<name>renderer0</name>  <!-- optional -->
+	<server>
+		<ip>localhost</ip>
+		<port>9002</port> 
+	</server>
+	<local_dimensions>
+		<width>320</width>
+		<height>240</height>
+	</local_dimensions>
+	<local_location>
+		<x>0</x>
+		<y>0</y>
+	</local_location>
+	<master_dimensions>
+		<width>640</width>
+		<height>240</height>
+	</master_dimensions>
+	<offset_window>true</offset_window>
+	<verbose>false</verbose>
+	<simulation fps="30">false</simulation>
+</settings>
 
 ```
 
-And the other (mpe1.ini) like this:
+And the other like this:
 
-```java
-id=1;
-localLocation=320,0;
-server=localhost;
-port=9002;
-localScreenSize=320,240;
-masterDimensions=640,240;
+```xml
+
+<settings>
+	<id>1</id>
+	<name>renderer1</name>  <!-- optional -->
+	<server>
+		<ip>localhost</ip>
+		<port>9002</port> 
+	</server>
+	<local_dimensions>
+		<width>320</width>
+		<height>240</height>
+	</local_dimensions>
+	<local_location>
+		<x>320</x>
+		<y>0</y>
+	</local_location>
+	<master_dimensions>
+		<width>640</width>
+		<height>240</height>
+	</master_dimensions>
+	<offset_window>true</offset_window>
+	<verbose>false</verbose>
+	<simulation fps="30">false</simulation>
+</settings>
 
 ```
 
@@ -243,10 +289,10 @@ final int ID = 0;
 
 ```
 
-Use that ID number to load the correct INI file:
+Use that ID number to load the correct XML file:
 
 ```java
-client = new TCPClient(sketchPath("mpe"+ID+".ini"),this);
+client = new TCPClient(this, "mpe"+ID+".xml");
 
 ```
 
