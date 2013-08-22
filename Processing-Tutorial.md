@@ -108,6 +108,7 @@ public void resetEvent(Client c) {
    // Call resetEvent(client) from inside setup();
 }
 ```
+
 Back in setup(), you must make sure to call the resetEvent() and tell the client to start().  It's generally best to do this as the last thing in setup. 
 
 ```java
