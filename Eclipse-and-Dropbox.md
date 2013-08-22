@@ -23,13 +23,13 @@ This is trickier than it would be with non-MPE projects because all our files ne
  1. After clicking _Next_, browse to your project folder in the Dropbox next to the _Select root directory:_ heading. Your project should appear in the list and be checked. Make sure _Copy projects into workspace_ is *unchecked* and click _Finish_.
  1. Repeat the last 2 steps on all the other machines. The project will already be in the Dropbox as it is linked with the first machine.
 
-<h2>Creating the INI file</h2>
+<h2>Creating the XML file</h2>
 
  1. In Eclipse, select to _File / New... / Project / General / Project_ from the menu.
  1. After clicking _Next_, name your project something like _mpe-shared_ and make sure _Use default location_ is *checked* so that it creates the project in your workspace. Click _Finish_.
- 1. Right-click on the project you just created in the _Package Explorer_ and select _New / File_. Call the file something like _mpeConfig.ini_. This will be the .INI configuration file for this machine. If you don't know what to put in here, have a look at Step 3 on EclipseTutorial.
- 1. Repeat steps 1-3 on the other machines, keeping the .INI file name the *same*. Make sure you set _id_, _localScreenSize_, and _localLocation_ accordingly for each one.
- 1. In Eclipse, find the line where you create your TCPClient/UDPClient and change the path to the .INI file you just created. This path should be relative as it has to be the same on all machines, so it will probably look something like _../../../eclipse-workspace/mpe-shared/mpeConfig.ini_.
+ 1. Right-click on the project you just created in the _Package Explorer_ and select _New / File_. Call the file something like _mpeConfig.xml_. This will be the .XML configuration file for this machine. If you don't know what to put in here, have a look at Step 3 on EclipseTutorial.
+ 1. Repeat steps 1-3 on the other machines, keeping the .XML file name the *same*. Make sure you set _id_, _localScreenSize_, and _localLocation_ accordingly for each one.
+ 1. In Eclipse, find the line where you create your TCPClient/UDPClient and change the path to the .INI file you just created. This path should be relative as it has to be the same on all machines, so it will probably look something like _../../../eclipse-workspace/mpe-shared/mpeConfig.xml_.
  1. Save that file. If everything is linked properly, the files on the other machines should update automatically!
 
 You can also grab the ID number dynamically without using the INI file (by basing it off of an IP address), something like:
