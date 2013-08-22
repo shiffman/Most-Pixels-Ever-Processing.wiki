@@ -11,13 +11,17 @@ Before you can test the client, you'll need to run the server.  You have two opt
 
 The second option is to download and extract the MPE server application **(download link to come!)**.  The file contains the server application in a jar.  
 
-Run the server via the command line.  
+Run the server via the command line.   
 
-java -jar mpeServer.jar -debug1 -framerate30 -screens2
+```java
+
+java -jar mpeServer.jar -verbose -framerate30 -screens2
+
+```
 
 [[http://www.shiffman.net/p5/mpefiles/server.jpg]]
 
-The server can be configured by changing the command line arguments.  
+The server can be configured by changing the command line arguments. Without arguments, the server will launch without logging, at 30fps, and won't wait for any screens before cuing the first connected client to GO! 
 
 <h2>Step 2.  Download the MPE library</h2>
 
@@ -48,31 +52,49 @@ TCPClient client;
 
 ```
 
-In setup(), initialize the Client object.  Here, a settings INI file is required.  This file tells the client what its local dimensions are, as well as its location within the master dimensions.  # indicates a comment and end all lines with a semi-colon (and no spaces!) Here is an example:
+In setup(), initialize the Client object.  Here, a settings XML file is required.  This file tells the client what its local dimensions are, as well as its location within the master dimensions.  # indicates a comment and end all lines with a semi-colon (and no spaces!) Here is an example:
 
-```java
-# Client ID (0,1,2,etc.)
-id=0;
-# Server address (localhost for testing)
-server=localhost;
-# Server port
-port=9002;
-# What are the client window dimensions?
-localScreenSize=200,400;
-# Where is the client located in the master dimensions?
-localLocation=0,0;
-# What are the master dimensions?
-masterDimensions=400,400;
-# Turn to 0 to turn off all the console printing
-debug=1;
+```xml
+<settings>
+        <!--ID of client-->
+	<id>0</id>
+	<name>renderer0</name>  <!-- optional -->
+        <!--Server address, localhost for testing-->
+	<server>
+		<ip>localhost</ip>
+		<port>9002</port> 
+	</server>
+        <!--Dimensions of this screen-->
+	<local_dimensions>
+		<width>200</width>
+		<height>400</height>
+	</local_dimensions>
+        <!--Location of this screen (to-left corner)-->
+	<local_location>
+		<x>0</x>
+		<y>0</y>
+	</local_location>
+        <!--Dimensions of entire screen-->
+	<master_dimensions>
+		<width>400</width>
+		<height>400</height>
+	</master_dimensions>
+        <!--Set to true to automatically line up screens next to each other-->
+	<offset_window>true</offset_window>
+        <!--Set to true to see console printing.-->
+	<verbose>false</verbose>
+        <!--Set to true to run multiple screens without server.-->
+	<simulation fps="30">false</simulation>
+</settings>
+
 ```
 
-Once you've created the INI file, you can make the client object in setup():
+Once you've created the XML file, you can make the client object in setup():
 
 ```java
-  // make a new Client using an INI file
-  // sketchPath() is used so that the INI file is local to the sketch
-  client = new TCPClient(sketchPath("mpe.ini"), this);
+
+  // make a new Client using an XML file
+  client = new TCPClient(this, "mpe.xml");
   
 ```
 
@@ -84,12 +106,24 @@ Once you've made the Client object, you should ask it for the size of your sketc
   
 ```
 
-Finally, in setup(), you must make sure to tell the client to start().  It's generally best to do this as the last thing in setup. 
+Below setup() define a resetEvent(). Every time a new client connects to the server, all rendering clients will reset.
 
 ```java
+public void resetEvent(Client c) {
+   // Put everything you would normally initialize in setup() here.
+   // e.g. x = 0;
+   // e.g. y = 0;
+   // Call resetEvent(client) from inside setup();
+}
+```
+
+Back in setup(), you must make sure to call the resetEvent() and tell the client to start().  It's generally best to do this as the last thing in setup. 
+
+```java
+// Important, call resetEvent()
+resetEvent(client)
 // Important, must start the client!
 client.start();
-
 ```
 
 Processing's draw() loop is replaced by the frameEvent() callback.  This function is triggered by the Client object whenever the server alerts the client that a new frame should be rendered.  You must implement this function for the framework to function properly.
