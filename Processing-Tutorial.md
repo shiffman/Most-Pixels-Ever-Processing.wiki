@@ -98,17 +98,21 @@ Once you've made the Client object, you should ask it for the size of your sketc
   
 ```
 
-Define a resetEvent() and call it from inside setup(). Every time a new client connects to the server, all rendering clients will reset.
+Below setup() define a resetEvent(). Every time a new client connects to the server, all rendering clients will reset.
 
 ```java
 public void resetEvent(Client c) {
    // Put everything you would normally initialize in setup() here.
-   // Call resentEvent(client) from inside setup();
+   // e.g. x = 0;
+   // e.g. y = 0;
+   // Call resetEvent(client) from inside setup();
 }
 ```
-In setup(), you must make sure to tell the client to start().  It's generally best to do this as the last thing in setup. 
+Back in setup(), you must make sure to call the resetEvent() and tell the client to start().  It's generally best to do this as the last thing in setup. 
 
 ```java
+// Important, call resetEvent()
+resetEvent(client)
 // Important, must start the client!
 client.start();
 ```
