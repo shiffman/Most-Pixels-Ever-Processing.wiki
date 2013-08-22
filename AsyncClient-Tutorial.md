@@ -30,6 +30,16 @@ In setup(), initialize the Client object.  Here, a settings XML file is required
 </settings>
 ```
 
+Once you've created the XML file, you can make the client object in setup() and start it!
+
+```java
+
+  // make a new Client using an XML file
+  client = new TCPClient(this, "asynch.xml");
+  client.start();
+  
+```
+
 Then, whenever you want, send a message.  It could be information from a sensor, a microphone or just some protocol you make up!  The message will find its way to all of your clients.  The code looks like this:
 
 ```java
@@ -37,3 +47,29 @@ public void mousePressed() {
   client.broadcast("Your message here!");
 }
 ```
+Note: If you are broadcasting messages from inside the draw() loop, be sure to throttle the rate at which you broadcast (~ once per second) or you may run into errors. If you're running at 60fps, it would look something like this:
+
+```java
+if(frameCount%60 == 0.0f)
+   client.broadcast("Your message here!";		
+```
+
+If you would like to receive data from the server, make sure you set asynchreceive to tru in your XML file and add a dataEvent() to your sketch.
+
+```java
+//--------------------------------------
+    // asynchreceive must be set to true in
+    // asynch.xml to receive data here
+    public void dataEvent(TCPClient c) {
+    	println("Raw message: " + c.getRawMessage());
+    	if (c.messageAvailable()) {
+    		String[] msgs = c.getDataMessage();
+    		for (int i = 0; i < msgs.length; i++) {
+    			println("Parsed message: " + msgs[i]);
+    		}
+    	}
+    	
+    }
+```
+
+Note: The converse is true as well. If asynchreceive is set to true in the xml file, you must have a dataEvent() in your sketch.
