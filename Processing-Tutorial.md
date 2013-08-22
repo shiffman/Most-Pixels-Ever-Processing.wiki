@@ -16,7 +16,7 @@ java -jar mpeServer.jar -verbose -framerate30 -screens2
 
 [[http://www.shiffman.net/p5/mpefiles/server.jpg]]
 
-The server can be configured by changing the command line arguments.  
+The server can be configured by changing the command line arguments. Without arguments, the server will launch without logging, at 30fps, and won't wait for any screens before cuing the first connected client to GO!
 
 <h2> Step 2.  Download and install the MPE library</h2>
 
