@@ -257,6 +257,7 @@ And the other like this:
 ```xml
 
 <settings>
+        <!-- Remember to increment the id of the client -->
 	<id>1</id>
 	<name>renderer1</name>  <!-- optional -->
 	<server>
@@ -267,6 +268,7 @@ And the other like this:
 		<width>320</width>
 		<height>240</height>
 	</local_dimensions>
+        <!-- Note the 2nd client starts exactly 1 screen's width over to the right -->
 	<local_location>
 		<x>320</x>
 		<y>0</y>
