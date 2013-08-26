@@ -281,6 +281,6 @@ And the other like this:
 
 ```
 
-[[http://www.shiffman.net/p5/mpefiles/clients.jpg]]
+[[http://www.shiffman.net/p5/mpefiles/sketch-folders.png]]
 
 You can download the example sketch from the downloads (***download link to come***)
