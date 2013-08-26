@@ -16,7 +16,7 @@ For example, consider a basic set-up of four LCD monitors (each set to 800 x 600
 
 Local locations: (0,0) (800,0) (1600,0) (2400,0).
 
-[[http://www.mostpixelsever.com/images/mpe1.jpg]]
+[[http://shiffman.net/mpefiles/images/mpe1.jpg]]
 
 The Most Pixels Library, however, is a great deal more flexible than the above scenario. For example, what if you want to consider the bezels between each screen? After all, if you want objects to animate seamlessly from one display to the next, they will have to pass along the invisible space between the monitors. Armed with a ruler, you reasonably estimate the width of the screen’s bezels in pixels (relative to the width of the actual display area itself). Let’s assume you measure 100 pixels in between each screen. We now have:
 
@@ -24,11 +24,11 @@ Master Dimensions: 800 * 4 + 100 * 3 = 3500 x 600 pixels
 Local Dimensions: 800 x 600
 Local Locations: (0,0) (900,0) (1800,0) (2700,0) 
 
-[[http://www.mostpixelsever.com/images/mpe2.jpg]]
+[[http://shiffman.net/mpefiles/images/mpe2.jpg]]
 
 Lining up screens horizontally is by no means required with MPE. The individual displays can be placed arbitrarily throughout the master space (and can be different sizes, dimensions, etc.)
 
-[[http://www.mostpixelsever.com/images/mpe3.jpg]]
+[[http://shiffman.net/mpefiles/images/mpe3.jpg]]
 
 <h2>Time Syncing</h2>
 
