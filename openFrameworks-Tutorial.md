@@ -20,7 +20,7 @@ Run the server via the command line.
 
 ```cpp
 
-java -jar mpeServer.jar -debug1 -framerate30 -screens2
+java -jar mpeServer.jar -verbose -framerate30 -screens2
 
 ```
 
