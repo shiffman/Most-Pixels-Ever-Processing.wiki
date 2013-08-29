@@ -47,11 +47,11 @@ public void mousePressed() {
   client.broadcast("Your message here!");
 }
 ```
-Note: If you are broadcasting messages from inside the draw() loop, be sure to throttle the rate at which you broadcast (~ once per second) or you may run into errors. If you're running at 60fps, it would look something like this:
+
+Or you can broadcast from draw().
 
 ```java
-if(frameCount%60 == 0.0f)
-   client.broadcast("Your message here!";		
+client.broadcast("Your message here!");		
 ```
 
 If you would like to receive data from the server, make sure you set asynchreceive to tru in your XML file and add a dataEvent() to your sketch.
