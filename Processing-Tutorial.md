@@ -1,5 +1,3 @@
-**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
-
 <h2>Tutorial on how to use the MPE library with the Processing IDE.</h2>
 
 Before you try this tutorial, you probably want to read [[How-This-Works]].
