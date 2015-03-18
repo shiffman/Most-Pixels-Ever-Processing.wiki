@@ -4,7 +4,7 @@ Before you try this tutorial, you probably want to read [[How-This-Works]].
 
 <h2> Step 1.  Run the server.</h2>
 
-Download and extract the MPE server application (***download link to come***)
+[Download](http://shiffman.net/p5/libraries/mpe/mpe.zip) and extract the MPE server application.
 
 Run the server via the command line.   
 
@@ -20,7 +20,7 @@ The server can be configured by changing the command line arguments. Without arg
 
 <h2> Step 2.  Download and install the MPE library</h2>
 
-Grab the library from the (***download link to come***)
+Use the add library function in processing to find and install the Most-Pixels-Ever library. Alternatively, you can download the library from [here](http://shiffman.net/p5/libraries/mpe/mpe.zip)
 
 <h2>Step 3.  Convert a single-screen applet to a multi-screen one!</h2>
 
