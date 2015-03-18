@@ -101,7 +101,7 @@ Once you've made the Client object, you should ask it for the size of your sketc
 Below setup() define a resetEvent(). Every time a new client connects to the server, all rendering clients will reset.
 
 ```java
-public void resetEvent(Client c) {
+public void resetEvent(TCPClient c) {
    // Put everything you would normally initialize in setup() here.
    // e.g. x = 0;
    // e.g. y = 0;
